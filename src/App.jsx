@@ -66,7 +66,7 @@ function App() {
         <img
           src={`${import.meta.env.BASE_URL}game-logo.png`}
           alt="Tic Tac Toe"
-        />
+        />{" "}
         <h1>Tic-tac-toe</h1>
       </header>
 
