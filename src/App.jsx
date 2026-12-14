@@ -4,7 +4,6 @@ import Player from "./components/Player";
 import GameBoard from "./components/GameBoard";
 import Log from "./components/Log";
 import GameOver from "./components/GameOver";
-
 import {
   deriveActivePlayer,
   deriveGameBoard,
@@ -64,7 +63,10 @@ function App() {
   return (
     <main>
       <header>
-        <img src="/game-logo.png" alt="Tic Tac Toe" />
+        <img
+          src={`${import.meta.env.BASE_URL}game-logo.png`}
+          alt="Tic Tac Toe"
+        />
         <h1>Tic-tac-toe</h1>
       </header>
 

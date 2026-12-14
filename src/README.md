@@ -1,68 +1,86 @@
-# 🎮 Tic Tac Toe – React Game
+# 🎮 Tic Tac Toe | React
 
-A modern and responsive Tic Tac Toe game built with **React** and **JavaScript**. This project provides an interactive gaming experience with a clean UI, reusable components, and responsive design for desktop, tablet, and mobile devices.
+A modern, interactive, and responsive Tic Tac Toe game built with **React 19** and **JavaScript**.
+
+This project features a clean user interface, customizable player names, real-time turn management, winner detection, and game history tracking. It is designed to provide a smooth two-player gaming experience across desktop and mobile devices.
 
 ## ✨ Features
 
-- 🎯 Interactive Tic Tac Toe gameplay
-- 👥 Two-player mode (X and O)
-- ✏️ Customizable player names
-- 🔄 Restart and rematch functionality
+- 🎯 Interactive two-player gameplay
+- 👥 Play with X and O symbols
+- ✏️ Customize player names
+- 🔄 Restart the game at any time
 - 🏆 Automatic winner detection
 - 🤝 Draw detection
-- 📜 Game history and move tracking
-- 🎨 Modern UI with smooth animations
-- 📱 Fully responsive design
+- 📜 Track and display game history
+- 🎨 Clean and responsive user interface
+- 📱 Compatible with desktop, tablet, and mobile screens
 
-## 🛠️ Technologies Used
+## 🛠️ Built With
 
-- **React** – Building reusable UI components
-- **JavaScript (ES6+)** – Game logic and functionality
-- **CSS3** – Responsive layouts, animations, and styling
-- **HTML5** – Semantic application structure
-- **Vite** – Development environment and build tool
+| Technology        | Purpose                           |
+| ----------------- | --------------------------------- |
+| React 19          | Building reusable UI components   |
+| JavaScript (ES6+) | Game logic and functionality      |
+| CSS3              | Styling and responsive design     |
+| HTML5             | Application structure             |
+| Vite              | Development server and build tool |
 
 ## 📂 Project Structure
 
 ```text
-src/
-├── components/
-│   ├── Player.jsx
-│   ├── GameBoard.jsx
-│   ├── GameOver.jsx
-│   └── Log.jsx
-│
-├── utils/
-│   └── gameLogic.js
-│
-├── App.jsx
-├── index.css
-└── index.jsx
+react-tic-tac-toe/
+├── public/
+│   └── game-logo.png
+├── src/
+│   ├── components/
+│   │   ├── Player.jsx
+│   │   ├── GameBoard.jsx
+│   │   ├── GameOver.jsx
+│   │   └── Log.jsx
+│   ├── utils/
+│   │   └── gameLogic.js
+│   ├── App.jsx
+│   ├── index.css
+│   └── index.jsx
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
 ```
 
 ## 🚀 Getting Started
 
 Follow these steps to run the project locally.
 
-### 1. Clone the repository
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
+- npm (included with Node.js)
+
+### Installation
+
+**1. Clone the repository**
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/negar-younesi/react-tic-tac-toe.git
 ```
 
-### 2. Navigate to the project folder
+**2. Navigate to the project directory**
 
 ```bash
-cd tic-tac-toe
+cd react-tic-tac-toe
 ```
 
-### 3. Install dependencies
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-### 4. Start the development server
+**4. Start the development server**
 
 ```bash
 npm run dev
@@ -70,43 +88,47 @@ npm run dev
 
 Open the local URL provided by Vite in your browser.
 
-## 🧠 What I Learned
+## 📜 Available Scripts
 
-Through this project, I practiced and improved my skills in:
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Starts the development server     |
+| `npm run build`   | Creates a production build        |
+| `npm run preview` | Previews the production build     |
+| `npm run lint`    | Runs ESLint to check code quality |
 
-- Building reusable React components.
-- Managing application state with `useState`.
-- Using `useMemo` to optimize derived calculations.
+## 🧠 Key Concepts & Learning Outcomes
+
+Through this project, I practiced and strengthened my understanding of:
+
+- Building reusable and maintainable React components.
+- Managing application state using the `useState` Hook.
+- Using `useMemo` for memoizing derived values.
 - Passing data and event handlers through props.
 - Implementing game logic with JavaScript.
-- Managing user interactions and conditional rendering.
-- Creating responsive layouts using CSS Flexbox, Grid, and Media Queries.
+- Managing conditional rendering and user interactions.
 - Working with array methods such as `map()`.
-
-## 📱 Responsive Design
-
-The application is designed to work across different screen sizes:
-
-- Desktop
-- Tablet
-- Mobile
+- Organizing application logic into separate utility functions.
+- Creating responsive layouts using CSS.
 
 ## 🔮 Future Improvements
 
-- [ ] Add single-player mode with AI opponent.
-- [ ] Add score tracking.
-- [ ] Add sound effects.
-- [ ] Add light and dark themes.
-- [ ] Add online multiplayer functionality.
+- [ ] Add a single-player mode with an AI opponent.
+- [ ] Implement an AI opponent using the Minimax algorithm.
+- [ ] Add score tracking for both players.
+- [ ] Save game statistics using Local Storage.
+- [ ] Add sound effects and enhanced animations.
+- [ ] Introduce light and dark themes.
+- [ ] Add online multiplayer support.
 
-## 👨‍💻 Author
+## 👩‍💻 Author
 
-**negar younesi**
+**Negar Younesi**
 
 Frontend Developer | React Developer
 
-- GitHub: [Your GitHub Profile](https://github.com/negar-younesi/react-tic-tac-toe.git)
+- GitHub: [@negar-younesi](https://github.com/negar-younesi)
 
 ---
 
-⭐ If you like this project, feel free to give it a star!
+⭐ If you find this project interesting, feel free to give it a star!
