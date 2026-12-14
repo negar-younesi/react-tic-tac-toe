@@ -1,0 +1,607 @@
+@import url("https://fonts.googleapis.com/css2?family=Caprasimo&family=Roboto+Slab:wght@400;700&display=swap");
+
+/* =========================
+   Global Styles
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Roboto Slab", sans-serif;
+  line-height: 1.5;
+  color: #ebe7ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(255, 220, 100, 0.98),
+      rgba(250, 176, 103, 0.9)
+    ),
+    url("bg-pattern-dark.png");
+  background-repeat: repeat;
+  background-size:
+    100% 100%,
+    30% 30%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   Header
+========================= */
+
+header {
+  text-align: center;
+  padding: 1rem;
+}
+
+header img {
+  display: block;
+  width: clamp(5rem, 12vw, 8rem);
+  object-fit: contain;
+  margin: 1.5rem auto 0.5rem;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+header img:hover {
+  transform: translateY(-5px) rotate(-3deg);
+}
+
+h1 {
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  margin: 0 auto 2rem;
+  color: #3f3b00;
+  text-shadow: 0 3px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =========================
+   Main Game Container
+========================= */
+
+#game-container {
+  width: min(45rem, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #383624, #242217);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================
+   Players
+========================= */
+
+#players {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+#players li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50%;
+  min-width: 0;
+  padding: 0.5rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+#players.highlight-player li.active {
+  border-color: #f6e35a;
+  background: rgba(246, 227, 90, 0.08);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+#players.highlight-player li.active .player-name,
+#players.highlight-player li.active .player-symbol {
+  color: #f6e35a;
+}
+
+.player {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.player-name {
+  display: inline-block;
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  color: #e1dec7;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 0.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.player input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #f6e35a;
+  border-radius: 6px;
+  padding: 0.5rem;
+  background: #46432f;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  outline: none;
+  animation: pulse-text 2s infinite;
+}
+
+.player-symbol {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: #e1dec7;
+}
+
+#players button {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: rgba(246, 227, 90, 0.1);
+  color: #f6e35a;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.45rem 0.6rem;
+  transition: all 0.2s ease;
+}
+
+#players button:hover {
+  background: #f6e35a;
+  color: #282617;
+}
+
+/* =========================
+   Pre Game
+========================= */
+
+#pre-game {
+  text-align: center;
+}
+
+#pre-game button {
+  cursor: pointer;
+  background: none;
+  color: #f8c031;
+  border: none;
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(2rem, 8vw, 4rem);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+  animation: pulse-text-size 2s infinite ease-out;
+  transition: color 0.3s ease;
+}
+
+#pre-game button:hover {
+  color: #ffe477;
+}
+
+/* =========================
+   Game Board
+========================= */
+
+#game-board {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+#game-board > li {
+  width: 100%;
+}
+
+#game-board ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 2vw, 1rem);
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+#game-board button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid rgba(63, 59, 0, 0.1);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #c5bd98, #a9a283);
+  color: #3f3b00;
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(2rem, 10vw, 5rem);
+  padding: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#game-board button:not(:disabled):hover {
+  background: linear-gradient(145deg, #f6e9a9, #d8c986);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+#game-board button:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+#game-board button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+/* =========================
+   Game Over
+========================= */
+
+#game-over {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: inherit;
+  background: rgba(30, 28, 17, 0.96);
+  backdrop-filter: blur(6px);
+  animation: pop-in 0.5s cubic-bezier(0.68, -0.55, 0.65, 0.52) forwards;
+}
+
+#game-over h2 {
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(2rem, 7vw, 4rem);
+  text-align: center;
+  color: #fcd256;
+  margin: 0;
+}
+
+#game-over p {
+  font-size: clamp(1rem, 4vw, 2rem);
+  text-align: center;
+  color: #e1dec7;
+  margin: 0.8rem 0;
+}
+
+#game-over button {
+  display: block;
+  margin: 1rem auto;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  background: transparent;
+  border: 2px solid #fcd256;
+  color: #fcd256;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 8px rgba(255, 187, 0, 0.3);
+}
+
+#game-over button:hover {
+  background: #fcd256;
+  color: #3f3b00;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 187, 0, 0.35);
+}
+
+/* =========================
+   Game Log
+========================= */
+
+#log {
+  width: min(100% - 2rem, 25rem);
+  max-height: 15rem;
+  overflow-y: auto;
+  color: #3f3b00;
+  list-style: none;
+  margin: 2rem auto;
+  padding: 0.5rem;
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: #8d763b transparent;
+}
+
+#log li {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0.65rem;
+  margin: 0.5rem 0;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  animation: slide-in-from-left 0.5s ease forwards;
+  overflow-wrap: anywhere;
+}
+
+#log li.highlighted {
+  background-color: #3f3b00;
+  color: white;
+}
+
+/* =========================
+   Game Hints
+========================= */
+
+#game-hints {
+  text-align: center;
+  color: #46432f;
+  padding: 1rem;
+}
+
+#game-hints h2 {
+  font-family: "Caprasimo", cursive;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  margin: 0;
+}
+
+#game-hints ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#game-hints button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #23221f;
+  font: inherit;
+  margin-top: 1.5rem;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  #game-container {
+    width: min(95%, 40rem);
+    margin: 1.5rem auto;
+  }
+
+  #game-board ol {
+    width: min(100%, 23rem);
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  header {
+    padding: 0.5rem;
+  }
+
+  header img {
+    margin-top: 1rem;
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  #game-container {
+    width: calc(100% - 1rem);
+    margin: 1rem auto;
+    padding: 0.8rem;
+    border-radius: 14px;
+  }
+
+  #players {
+    gap: 0.25rem;
+  }
+
+  #players li {
+    padding: 0.15rem;
+  }
+
+  .player {
+    gap: 0.2rem;
+    padding: 0.2rem;
+  }
+
+  .player-name {
+    padding: 0.35rem 0.15rem;
+  }
+
+  .player-symbol {
+    font-size: 0.85rem;
+  }
+
+  #players button {
+    font-size: 0.7rem;
+    padding: 0.35rem;
+  }
+
+  #game-board {
+    margin: 1.5rem 0;
+  }
+
+  #game-board ol {
+    gap: 0.45rem;
+  }
+
+  #game-board button {
+    border-radius: 8px;
+    padding: 0.2rem;
+  }
+
+  #game-over {
+    padding: 0.8rem;
+  }
+
+  #log {
+    margin: 1rem auto;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 350px) {
+  #game-container {
+    padding: 0.55rem;
+  }
+
+  #players {
+    gap: 0.1rem;
+  }
+
+  .player {
+    gap: 0.1rem;
+  }
+
+  .player-symbol {
+    font-size: 0.75rem;
+  }
+
+  #players button {
+    font-size: 0.65rem;
+    padding: 0.25rem;
+  }
+
+  #game-board ol {
+    gap: 0.35rem;
+  }
+}
+
+/* =========================
+   Animations
+========================= */
+
+@keyframes slide-in-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-text {
+  0%,
+  100% {
+    color: #e1dec7;
+  }
+
+  50% {
+    color: #9f9d83;
+  }
+}
+
+@keyframes pulse-text-size {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(246, 227, 90, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 0.5rem rgba(248, 165, 49, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(246, 227, 90, 0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  80% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   Accessibility
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
